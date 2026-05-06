@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Consultation | SDI Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="contact-form-page">
+  <div class="consultation-dialog" role="dialog" aria-modal="true" aria-labelledby="consultationTitle">
+    <div class="consultation-panel">
+      <div class="consultation-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Smarter property investing starts here</h2>
+        <p>Book a private consultation with SDI Group and explore a data-led route for growth, income, or exit planning.</p>
+      </div>
+      <ul class="consultation-benefits">
+        <li><span>&check;</span><span>Personal strategy discussion</span></li>
+        <li><span>&check;</span><span>Investment and succession guidance</span></li>
+        <li><span>&check;</span><span>No pressure. Clear next steps.</span></li>
+      </ul>
+    </div>
+    <div class="consultation-form-wrap">
+      <button class="consultation-close" type="button" aria-label="Close consultation form" data-close-consultation>&times;</button>
+      <h3 id="consultationTitle">Book a consultation</h3>
+      <p class="consultation-subtitle">Tell us a little about you and we will come back to arrange a suitable time.</p>
+      <form class="consultation-form" id="consultationForm">
+        <input name="name" type="text" placeholder="Your name *" required>
+        <input name="email" type="email" placeholder="Email address *" required>
+        <input name="phone" type="tel" placeholder="Phone number">
+        <select name="interest" aria-label="Area of interest">
+          <option value="">What would you like to discuss?</option>
+          <option>Property investment</option>
+          <option>Earn & Learn programme</option>
+          <option>Joint venture partnership</option>
+          <option>Succession & exit planning</option>
+          <option>Others</option>
+        </select>
+        <textarea name="message" placeholder="Briefly tell us about your goals"></textarea>
+        <button class="consultation-submit" type="submit">Request consultation</button>
+      </form>
+      <p class="consultation-note">By submitting this form, you agree that SDI Group may contact you about your enquiry.</p>
+      <div class="consultation-success" id="consultationSuccess">Thank you. Your consultation request has been noted.</div>
+    </div>
+  </div>
+  <script>
+    const closeButton = document.querySelector('[data-close-consultation]');
+    const form = document.getElementById('consultationForm');
+    const successMessage = document.getElementById('consultationSuccess');
+
+    closeButton?.addEventListener('click', () => {
+      window.parent?.postMessage({ type: 'closeConsultationModal' }, '*');
+
+      if (window.parent?.closeConsultationModal) {
+        window.parent.closeConsultationModal();
+      } else {
+        window.close();
+      }
+    });
+
+    form?.addEventListener('submit', event => {
+      event.preventDefault();
+      successMessage?.classList.add('visible');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
