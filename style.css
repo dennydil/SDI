@@ -150,6 +150,33 @@
 
   .nav-cta:hover { background: var(--green-light); }
 
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nav-whatsapp {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #25D366;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(37, 211, 102, 0.28);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+
+  .nav-whatsapp:hover {
+    background: #20bd5a;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(37, 211, 102, 0.36);
+  }
+
   .mobile-toggle {
     display: none;
     background: none; border: none; color: #d1d5db; cursor: pointer;
@@ -179,6 +206,18 @@
   }
 
   .mobile-menu .nav-cta { text-align: center; margin-top: 0.5rem; }
+
+  .mobile-menu .mobile-whatsapp {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: none;
+  }
 
   /* PAGE SYSTEM */
   .page { display: none; }
@@ -1766,7 +1805,7 @@
 
 
   @media (max-width: 768px) {
-    .nav-links, .nav-cta { display: none; }
+    .nav-links, .nav-actions { display: none; }
     .mobile-toggle { display: block; }
     .consultation-modal {
       align-items: flex-start;
@@ -3732,7 +3771,7 @@
 
 
   @media (max-width: 768px) {
-    .nav-links, .nav-cta { display: none; }
+    .nav-links, .nav-actions { display: none; }
     .mobile-toggle { display: block; }
     .consultation-modal {
       align-items: flex-start;

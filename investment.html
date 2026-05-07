@@ -33,7 +33,12 @@
       <li><button onclick="navigate('succession')" data-page="succession">Succession</button></li>
     </ul>
  
-    <button class="nav-cta" onclick="navigate('home')">Book a Consultation →</button>
+    <div class="nav-actions">
+      <button class="nav-cta" onclick="navigate('home')">Book a Consultation</button>
+      <a class="nav-whatsapp" href="https://wa.me/447551935869?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener noreferrer" aria-label="Chat with SDI Group on WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+      </a>
+    </div>
     <button class="mobile-toggle" onclick="toggleMobile()" aria-label="Menu">
       <span id="mobileIcon">☰</span>
     </button>
@@ -45,6 +50,10 @@
     <button onclick="navigate('investments'); closeMobile()">Investments</button>
     <button onclick="navigate('succession'); closeMobile()">Succession</button>
     <button class="nav-cta" onclick="closeMobile()">Book a Consultation →</button>
+    <a class="nav-whatsapp mobile-whatsapp" href="https://wa.me/447551935869?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener noreferrer" aria-label="Chat with SDI Group on WhatsApp">
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+      <span>WhatsApp</span>
+    </a>
   </div>
 </nav>
  
