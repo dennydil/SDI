@@ -32,48 +32,6 @@ function scrollReloadToTop() {
 
 scrollReloadToTop();
 
-//   let currentPage = 'home';
-
-//   function navigate(page) {
-//     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-//     document.getElementById('page-' + page).classList.add('active');
-
-//     document.querySelectorAll('[data-page]').forEach(btn => {
-//       btn.classList.toggle('active', btn.dataset.page === page);
-//     });
-
-//     const titles = {
-//       home: 'SDI Group - Synergy Data Investments',
-//       about: 'About Us | SDI Group',
-//       investments: 'Investments | SDI Group',
-//       succession: 'Succession & Exit Planning | SDI Group'
-//     };
-//     document.title = titles[page] || titles.home;
-//     currentPage = page;
-//     window.scrollTo({ top: 0, behavior: 'smooth' });
-//   }
-
-//   function toggleMobile() {
-//     const menu = document.getElementById('mobileMenu');
-//     const icon = document.getElementById('mobileIcon');
-//     const isOpen = menu.classList.toggle('open');
-//     icon.textContent = isOpen ? '✕' : '☰';
-//   }
-
-//   function closeMobile() {
-//     document.getElementById('mobileMenu').classList.remove('open');
-//     document.getElementById('mobileIcon').textContent = '☰';
-//   }
-
-//   function scrollTo(id) {
-//     const el = document.getElementById(id);
-//     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-//   }
-
-//   window.addEventListener('scroll', () => {
-//     const btn = document.getElementById('scrollTop');
-//     btn.classList.toggle('visible', window.scrollY > 300);
-//   });
 
 
 
@@ -533,45 +491,7 @@ let currentPage = 'home';
 
 
 
-fetch("reviews.json")
-  .then(response => response.json())
-  .then(data => {
 
-    const testimonials = data.testimonials;
-
-    // FILTER ONLY 4+ STAR REVIEWS
-    const filtered = testimonials.filter(item => item.rating >= 4);
-
-    document.getElementById("testimonial-container").innerHTML =
-      filtered.map(item => `
-        <div class="testimonial-card">
-
-          <div class="stars">
-            ${"★".repeat(item.rating)}
-          </div>
-
-          <blockquote>
-            "${item.text}"
-          </blockquote>
-
-          <div class="reviewer">
-            <div class="reviewer-avatar">
-              <img src="${item.image}" />
-            </div>
-
-            <div>
-              <div class="reviewer-name">${item.name}</div>
-              <div class="reviewer-role">${item.role}</div>
-            </div>
-          </div>
-
-        </div>
-      `).join("");
-
-  })
-  .catch(error => {
-    console.log("Error loading reviews:", error);
-  });
 
 
   

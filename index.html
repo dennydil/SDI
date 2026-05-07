@@ -309,7 +309,7 @@
   </section>
 
   <!-- Testimonials & Partners -->
-  <section class="testimonial-section">
+ <section class="testimonial-section">
     <div class="container">
       <div class="testimonial-grid">
         <div id="testimonial-container">
@@ -325,8 +325,17 @@
                       <div class="reviewer-name" id="reviewer-name"></div>
                       <div class="reviewer-role" id="reviewer-role"></div>
                   </div>
-          </div>
-           
+              </div>
+              <!-- ARROWS -->
+              <div class="testimonial-nav">
+                <button class="arrow-btn left" onclick="prevTestimonial()">
+                  &#10094;
+                </button>
+
+                <button class="arrow-btn right" onclick="nextTestimonial()">
+                  &#10095;
+                </button>
+              </div>
           </div>
         </div>
         
@@ -494,48 +503,69 @@
     <script src="script.js"></script>
 
 
-  <script>
-   let testimonials = [];
+   <script>
+
+let testimonials = [];
 let currentIndex = 0;
 
+// LOAD JSON
 fetch("./reviews.json")
   .then(res => res.json())
   .then(data => {
 
-    console.log(data); // you already saw this 👍
-
     testimonials = data.testimonials;
 
-    showTestimonial(0);
+    showTestimonial(currentIndex);
 
-    setInterval(() => {
-      currentIndex = (currentIndex + 1) % testimonials.length;
-      showTestimonial(currentIndex);
-    }, 4000);
+
 
   });
-      function showTestimonial(index) {
-        const t = testimonials[index];
 
-        document.getElementById("testimonial-text").innerText = t.text;
-        document.getElementById("reviewer-name").innerText = t.name;
-        document.getElementById("reviewer-role").innerText = t.role;
-        document.getElementById("reviewer-image").src = t.image;
 
-        document.getElementById("stars").innerHTML = "★".repeat(t.rating);
-      }
+// SHOW TESTIMONIAL
+function showTestimonial(index) {
 
-      function showTestimonial(index) {
-        const t = testimonials[index];
+  const t = testimonials[index];
 
-        document.getElementById("testimonial-text").innerText = t.text;
-        document.getElementById("reviewer-name").innerText = t.name;
-        document.getElementById("reviewer-role").innerText = t.role;
-        document.getElementById("reviewer-image").src = t.image;
+  document.getElementById("testimonial-text").innerText = t.text;
 
-        document.getElementById("stars").innerHTML = "★".repeat(t.rating);
-      }
-  </script>
+  document.getElementById("reviewer-name").innerText = t.name;
+
+  document.getElementById("reviewer-role").innerText = t.role;
+
+  document.getElementById("reviewer-image").src = t.image;
+
+  document.getElementById("stars").innerHTML =
+    "★".repeat(t.rating);
+}
+
+
+// NEXT BUTTON
+function nextTestimonial() {
+
+  currentIndex++;
+
+  if(currentIndex >= testimonials.length){
+    currentIndex = 0;
+  }
+
+  showTestimonial(currentIndex);
+}
+
+
+// PREVIOUS BUTTON
+function prevTestimonial() {
+
+  currentIndex--;
+
+  if(currentIndex < 0){
+    currentIndex = testimonials.length - 1;
+  }
+
+  showTestimonial(currentIndex);
+}
+
+</script>
   
   </body>
 
